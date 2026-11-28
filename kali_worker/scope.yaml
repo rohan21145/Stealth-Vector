@@ -1,0 +1,16 @@
+# Authorized targets ONLY. Nothing outside this file is ever reachable
+# through the worker, regardless of what the agent or LLM asks for.
+#
+# Add only targets you own or have written authorization to test:
+# your home lab VMs, Juice Shop/DVWA/WebGoat containers, or an
+# engagement's explicitly scoped hosts.
+
+hosts:
+  - 127.0.0.1
+  - 192.168.56.10   # example: a lab VM
+
+cidrs:
+  - 192.168.56.0/24  # example: your isolated lab VLAN
+
+domains:
+  - lab.local        # example: local DNS suffix for your lab apps
