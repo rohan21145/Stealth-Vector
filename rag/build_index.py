@@ -2,7 +2,7 @@
 Builds a local vector index from free, open security reference docs
 (OWASP WSTG, OWASP Top 10, CWE descriptions, your own lab notes).
 
-Put plain-text or markdown files in rag/sources/ — one file per topic
+Put plain-text or markdown files in rag/source/ — one file per topic
 is fine, or a few big files. This script chunks them, embeds each
 chunk, and stores everything in a local Chroma database.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-SOURCES_DIR = Path(__file__).parent / "sources"
+source_DIR = Path(__file__).parent / "source"
 DB_DIR = Path(__file__).parent / "chroma_db"
 CHUNK_SIZE = 800      # characters per chunk — roughly a paragraph or two
 CHUNK_OVERLAP = 100    # overlap so a concept split across chunks isn't lost
@@ -40,17 +40,17 @@ def chunk_text(text: str, chunk_size: int, overlap: int) -> list[str]:
 
 
 def load_source_files() -> list[tuple[str, str]]:
-    """Returns list of (filename, full_text) for every .txt/.md file in sources/."""
+    """Returns list of (filename, full_text) for every .txt/.md file in source/."""
     docs = []
-    for path in SOURCES_DIR.glob("**/*"):
+    for path in source_DIR.glob("**/*"):
         if path.suffix.lower() in (".txt", ".md"):
             docs.append((path.name, path.read_text(encoding="utf-8")))
     return docs
 
 
 def main():
-    if not SOURCES_DIR.exists() or not any(SOURCES_DIR.iterdir()):
-        print(f"No source files found in {SOURCES_DIR}. Add .txt/.md files first.")
+    if not source_DIR.exists() or not any(source_DIR.iterdir()):
+        print(f"No source files found in {source_DIR}. Add .txt/.md files first.")
         return
 
     print("Loading embedding model...")
